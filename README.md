@@ -99,7 +99,7 @@ python compareImage2.py --dataset cifar10 --dataroot ./imagedata --device cuda
 - `*.csv`：模型指标、噪声实验结果及统计数据；
 - `*.json`：训练记录、评价指标和实验汇总结果。
 
-多数对比脚本默认使用 5 个随机种子（40、42、43、44、46），并统计均值和标准差。可通过 `--seeds` 指定其他随机种子，例如：
+多数对比脚本默认使用 5 个随机种子，并统计均值和标准差。可通过 `--seeds` 指定其他随机种子，例如：
 
 ```bash
 python compareTEP.py --dataroot TEP.csv --seeds 1 2 3 4 5 --device cuda
