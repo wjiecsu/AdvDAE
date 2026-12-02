@@ -17,7 +17,6 @@ from AdvDAE_inf import AdvDAE_inf
 from ARAE import ARAE
 from AAE import AAE
 from AE import AE
-from SAE import SAE
 from VAE import VAE
 from CAE import CAE
 from SDAE import SDAE
@@ -52,9 +51,6 @@ def parse_args():
     parser.add_argument("--noise-std", type=float, default=None, help="DAE 噪声标准差，默认等于 epsilon")
     # ARAE 的潜变量正则权重
     parser.add_argument("--gamma", type=float, default=1.0, help="ARAE 潜变量损失权重")
-    # SAE 稀疏约束
-    parser.add_argument("--sae-beta", type=float, default=1e-2, help="SAE 稀疏损失权重")
-    parser.add_argument("--sae-rho", type=float, default=0.2, help="SAE 目标平均激活")
     # CAE 收缩约束
     parser.add_argument("--cae-lambda", type=float, default=1e-2, help="CAE 收缩正则权重")
     # SDAE 逐层预训练
@@ -274,7 +270,7 @@ def main():
     print("运行设备:", device)
     print("训练集形状:", train.shape, "测试集形状:", test.shape)
 
-    models = {"advdae": AdvDAE, "dae": DAE, "advdae_inf": AdvDAE_inf, "arae": ARAE, "aae": AAE, "ae": AE, "sae": SAE, "vae": VAE, "cae": CAE, "sdae": SDAE, "maskae": MaskAE, "diffusionae": DiffusionAE}
+    models = {"advdae": AdvDAE, "dae": DAE, "advdae_inf": AdvDAE_inf, "arae": ARAE, "aae": AAE, "ae": AE,"vae": VAE, "cae": CAE, "sdae": SDAE, "maskae": MaskAE, "diffusionae": DiffusionAE}
     seeds = args.seeds if args.seeds is not None else SEEDS
     print("评估种子:", seeds)
 
