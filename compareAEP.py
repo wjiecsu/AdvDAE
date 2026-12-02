@@ -18,7 +18,6 @@ from AdvDAE_inf import AdvDAE_inf
 from ARAE import ARAE
 from AAE import AAE
 from AE import AE
-from SAE import SAE
 from VAE import VAE
 from CAE import CAE
 from SDAE import SDAE
@@ -263,7 +262,7 @@ def main():
     print("运行设备:", device)
     print("训练集形状:", train.shape, "测试集形状:", test.shape)
     print("DAE 噪声标准差:", args.noise_std)
-    models = {"advdae": AdvDAE, "dae": DAE, "advdae_inf": AdvDAE_inf, "arae": ARAE, "aae": AAE, "ae": AE, "sae": SAE, "vae": VAE, "cae": CAE, "sdae": SDAE, "maskae": MaskAE, "diffusionae": DiffusionAE}
+    models = {"advdae": AdvDAE, "dae": DAE, "advdae_inf": AdvDAE_inf, "arae": ARAE, "aae": AAE, "ae": AE,  "vae": VAE, "cae": CAE, "sdae": SDAE, "maskae": MaskAE, "diffusionae": DiffusionAE}
     seeds = args.seeds if args.seeds is not None else SEEDS
     print("评估种子:", seeds)
 
