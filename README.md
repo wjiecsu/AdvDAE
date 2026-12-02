@@ -48,7 +48,7 @@ python compareAblation.py --dataroot TEP.csv --device cuda
 ### 4.3 AEP 数据集：模型对比实验
 
 ```bash
-python "compareAEP(2).py" --dataroot TrainingData.csv --device cuda
+python "compareAEP.py" --dataroot TrainingData.csv --device cuda
 ```
 
 ### 4.4 Fashion-MNIST：五种传感器式噪声实验
