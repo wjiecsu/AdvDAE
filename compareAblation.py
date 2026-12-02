@@ -18,12 +18,8 @@ from AdvDAE_inf import AdvDAE_inf
 from AdvDAE_fgsm import AdvDAE_fgsm
 from AdvDAE_ifgsm import AdvDAE_ifgsm
 from AdvDAE_mi_fgsm import AdvDAE_mi_fgsm
-from AdvDAE_random_uniform_linf import AdvDAE_random_uniform_linf
 from AdvDAE_random_uniform import AdvDAE_random_uniform
-from AdvDAE_random_uniform_l2 import AdvDAE_random_uniform_l2
-from AdvDAE_random_gaussian_l2 import AdvDAE_random_gaussian_l2
 from AdvDAE_random_gaussian import AdvDAE_random_gaussian
-from AdvDAE_random_gaussian_linf import AdvDAE_random_gaussian_linf
 from ARAE import ARAE
 from data import load_and_split, normalize_data
 from evaluation import reconstruct, calculate_rmse
@@ -245,16 +241,11 @@ def main():
     models = {
         "dae": DAE,
         "advdae": AdvDAE,
-        "advdae_inf": AdvDAE_inf,
         "advdae_fgsm": AdvDAE_fgsm,
         "advdae_ifgsm": AdvDAE_ifgsm,
         "advdae_mi_fgsm": AdvDAE_mi_fgsm,
-        "advdae_random_uniform_linf": AdvDAE_random_uniform_linf,
         "advdae_random_uniform": AdvDAE_random_uniform,
-        "advdae_random_uniform_l2": AdvDAE_random_uniform_l2,
-        "advdae_random_gaussian_l2": AdvDAE_random_gaussian_l2,
         "advdae_random_gaussian": AdvDAE_random_gaussian,
-        "advdae_random_gaussian_linf": AdvDAE_random_gaussian_linf,
         "arae": ARAE,
     }
     seeds = args.seeds if args.seeds is not None else SEEDS
